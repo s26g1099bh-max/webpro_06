@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>筋トレ記録</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2>筋トレ記録の一覧</h2>
+  <table>
+    <tr><th>日付</th><th>種目</th><th>重量(kg)</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><%= row.date %></td>
+      <td><a href="/training/<%= number %>"><%= row.exercise %></a></td>
+      <td><%= row.weight %></td></tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/training/create">記録を追加する</a>
+  <a href="/">トップに戻る</a>
+</body>
+</html>

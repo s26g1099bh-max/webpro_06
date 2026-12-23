@@ -1,0 +1,33 @@
+body {
+  font-family: sans-serif;
+  margin: 24px;
+}
+table {
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 6px 12px;
+  text-align: left;
+}
+th {
+  background: #eee;
+}
+/* 長い文章は折り返し，改行も入力どおりに表示する */
+td.long {
+  max-width: 480px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+input, select, textarea {
+  font: inherit;
+  padding: 2px 4px;
+}
+input[type="submit"] {
+  padding: 4px 24px;
+  margin-bottom: 16px;
+}
+a {
+  margin-right: 16px;
+}

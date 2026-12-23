@@ -42,7 +42,7 @@ flowchart LR
   list --> create
   create --> add
   create --> list
-  add -- 一覧を表示 --> list
+  add -- redirect --> list
   detail --> del
   del -- redirect --> list
 ```

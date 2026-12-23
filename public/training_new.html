@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>筋トレ記録の新規登録</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2>筋トレ記録の新規登録</h2>
+  <form action="/training" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="date">実施日</label></td><td><input type="date" name="date" id="date" required></td></tr>
+      <tr><td><label for="exercise">種目</label></td><td><input type="text" name="exercise" id="exercise" required></td></tr>
+      <tr><td><label for="weight">重量(kg，自重は0)</label></td><td><input type="number" name="weight" id="weight" min="0" step="any" required></td></tr>
+      <tr><td><label for="reps">回数</label></td><td><input type="number" name="reps" id="reps" min="1" required></td></tr>
+      <tr><td><label for="sets">セット数</label></td><td><input type="number" name="sets" id="sets" min="1" required></td></tr>
+      <tr><td><label for="memo">メモ</label></td><td><textarea name="memo" id="memo" rows="3" cols="40"></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/training">一覧に戻る</a>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>筋トレ記録の詳細</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2><%= data.date %> <%= data.exercise %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>実施日</td><td><%= data.date %></td></tr>
+    <tr><td>種目</td><td><%= data.exercise %></td></tr>
+    <tr><td>重量(kg)</td><td><%= data.weight %></td></tr>
+    <tr><td>回数</td><td><%= data.reps %></td></tr>
+    <tr><td>セット数</td><td><%= data.sets %></td></tr>
+    <tr><td>メモ</td><td class="long"><%= data.memo %></td></tr>
+  </table>
+  <a href="/training/edit/<%= id %>">編集</a>
+  <a href="/training/delete/<%= id %>">削除</a>
+  <a href="/training">一覧に戻る</a>
+</body>
+</html>
