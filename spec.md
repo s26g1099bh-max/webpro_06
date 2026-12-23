@@ -119,6 +119,7 @@ stateDiagram-v2
 この応答は `report.js` の `res.send` で送る．`report.js` で定義していないリソース名には，Express の標準の 404 が返る．
 
 入力の内容はブラウザ（HTML の `required` と `type`）だけで調べ，サーバ側では調べない．
+フォームの値を受け取る `express.urlencoded` は `extended: false` にしている．`true` だと `exercise[toString]=1` のような形で送られたときにオブジェクトに変換され，一覧画面がエラーになるためである．
 
 ### 改良するときの注意
 
