@@ -12,14 +12,10 @@
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td><label for="name">商品名</label></td><td><input type="text" name="name" id="name" required></td></tr>
       <tr><td><label for="maker">メーカー</label></td><td><input type="text" name="maker" id="maker" required></td></tr>
-      <tr><td><label for="type">種類</label></td><td><select name="type" id="type">
-        <option value="ホエイ">ホエイ</option>
-        <option value="ソイ">ソイ</option>
-        <option value="カゼイン">カゼイン</option>
-      </select></td></tr>
-      <tr><td><label for="price">価格(円)</label></td><td><input type="number" name="price" id="price" min="0" required></td></tr>
-      <tr><td><label for="weight">内容量(g)</label></td><td><input type="number" name="weight" id="weight" min="1" step="any" required></td></tr>
-      <tr><td><label for="protein">たんぱく質(g/食)</label></td><td><input type="number" name="protein" id="protein" min="0" step="any" required></td></tr>
+      <tr><td><label for="type">種類(ホエイ/ソイ/カゼイン)</label></td><td><input type="text" name="type" id="type" required></td></tr>
+      <tr><td><label for="price">価格(円)</label></td><td><input type="number" name="price" id="price" required></td></tr>
+      <tr><td><label for="weight">内容量(g)</label></td><td><input type="number" name="weight" id="weight" required></td></tr>
+      <tr><td><label for="protein">たんぱく質(g/食)</label></td><td><input type="number" name="protein" id="protein" required></td></tr>
       <tr><td><label for="flavor">味</label></td><td><input type="text" name="flavor" id="flavor" required></td></tr>
     </table>
     <input type="submit" value="登録">

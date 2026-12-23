@@ -13,10 +13,10 @@
       <tr><td>ID</td><td><%= data.id %></td></tr>
       <tr><td>実施日</td><td><input type="date" name="date" value="<%= data.date %>" required></td></tr>
       <tr><td>種目</td><td><input type="text" name="exercise" value="<%= data.exercise %>" required></td></tr>
-      <tr><td>重量(kg，自重は0)</td><td><input type="number" name="weight" value="<%= data.weight %>" min="0" step="any" required></td></tr>
-      <tr><td>回数</td><td><input type="number" name="reps" value="<%= data.reps %>" min="1" required></td></tr>
-      <tr><td>セット数</td><td><input type="number" name="sets" value="<%= data.sets %>" min="1" required></td></tr>
-      <tr><td>メモ</td><td><textarea name="memo" rows="3" cols="40"><%= data.memo %></textarea></td></tr>
+      <tr><td>重量(kg，自重は0)</td><td><input type="number" name="weight" value="<%= data.weight %>" required></td></tr>
+      <tr><td>回数</td><td><input type="number" name="reps" value="<%= data.reps %>" required></td></tr>
+      <tr><td>セット数</td><td><input type="number" name="sets" value="<%= data.sets %>" required></td></tr>
+      <tr><td>メモ</td><td><input type="text" name="memo" value="<%= data.memo %>"></td></tr>
     </table>
     <input type="submit" value="登録">
   </form>
