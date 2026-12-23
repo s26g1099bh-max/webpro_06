@@ -9,7 +9,7 @@ app.use(express.urlencoded({ extended: true }));
 // ---------- 3システム共通の関数 ----------
 
 // URL の番号が配列の添字として存在するか調べる．
-// array["__proto__"] や array["length"] は undefined にならないので，数字の形かどうかを先に確かめる
+// array["length"] のように添字でなくても値が取れることがあるので，先に数字かどうかを確かめる
 function exists( array, number ) {
   return /^(0|[1-9][0-9]*)$/.test( number ) && Number( number ) < array.length;
 }
