@@ -137,4 +137,90 @@ app.get("/training/delete/:number", (req, res) => {
   res.redirect('/training');
 });
 
+// ---------- トレーニング種目図鑑システム ----------
+
+// 選択肢（新規登録フォーム public/exercise_new.html と同じ内容にする）
+const parts = ["胸", "背中", "脚", "肩", "腕", "腹"];
+const equipments = ["バーベル", "ダンベル", "マシン", "自重"];
+const levels = ["1", "2", "3"];
+
+let exercise = [
+  { id:1, name:"ベンチプレス", part:"胸", equipment:"バーベル", level:2, point:"肩甲骨を寄せて胸を張り，バーを胸の位置まで下ろす．" },
+  { id:2, name:"スクワット", part:"脚", equipment:"バーベル", level:3, point:"背中を丸めず，太ももが床と平行になるまでしゃがむ．\n膝はつま先と同じ向きにする．" },
+  { id:3, name:"懸垂", part:"背中", equipment:"自重", level:3, point:"肩をすくめず，胸をバーに近づけるように体を引き上げる．" },
+  { id:4, name:"サイドレイズ", part:"肩", equipment:"ダンベル", level:1, point:"反動を使わず，肘を軽く曲げて肩の高さまで上げる．" },
+  { id:5, name:"アームカール", part:"腕", equipment:"ダンベル", level:1, point:"肘の位置を固定して，ゆっくり下ろす．" },
+  { id:6, name:"クランチ", part:"腹", equipment:"自重", level:1, point:"腰を床につけたまま，へそをのぞきこむように上体を丸める．" },
+];
+
+// フォームの内容を調べ，正しければ data，正しくなければ error を返す
+function readExercise( body ) {
+  const name = toText( body.name );
+  const part = toText( body.part );
+  const equipment = toText( body.equipment );
+  const level = toText( body.level );
+  const point = toText( body.point );
+
+  if( !name ) return { error: "種目名を入力してください．" };
+  if( !parts.includes( part ) ) return { error: "部位を選択してください．" };
+  if( !equipments.includes( equipment ) ) return { error: "器具を選択してください．" };
+  if( !levels.includes( level ) ) return { error: "難易度は 1 から 3 で選択してください．" };
+  if( !point ) return { error: "フォームのポイントを入力してください．" };
+
+  return { data: { name: name, part: part, equipment: equipment, level: Number( level ), point: point } };
+}
+
+app.get("/exercise", (req, res) => {
+  res.render('exercise', { data: exercise });
+});
+
+// Create
+app.get("/exercise/create", (req, res) => {
+  res.redirect('/public/exercise_new.html');
+});
+
+// Read
+app.get("/exercise/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( exercise, number ) ) return notFound( res, "/exercise" );
+  res.render('exercise_detail', { id: number, data: exercise[number] });
+});
+
+// Create
+app.post("/exercise", (req, res) => {
+  const result = readExercise( req.body );
+  if( result.error ) return badRequest( res, result.error, "/exercise/create" );
+  const newdata = result.data;
+  newdata.id = nextId( exercise );
+  exercise.push( newdata );
+  res.redirect('/exercise');
+});
+
+// Edit
+app.get("/exercise/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( exercise, number ) ) return notFound( res, "/exercise" );
+  res.render('exercise_edit', { id: number, data: exercise[number], parts: parts, equipments: equipments, levels: levels });
+});
+
+// Update
+app.post("/exercise/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( exercise, number ) ) return notFound( res, "/exercise" );
+  const result = readExercise( req.body );
+  if( result.error ) return badRequest( res, result.error, "/exercise/edit/" + number );
+  const newdata = result.data;
+  newdata.id = exercise[number].id;
+  exercise[number] = newdata;
+  res.redirect('/exercise');
+});
+
+// Delete
+app.get("/exercise/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( exercise, number ) ) return notFound( res, "/exercise" );
+  exercise.splice( number, 1 );
+  res.redirect('/exercise');
+});
+
 app.listen(8080, () => console.log("Report app listening on port 8080!"));

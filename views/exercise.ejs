@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>トレーニング種目図鑑</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2>トレーニング種目の一覧</h2>
+  <table>
+    <tr><th>種目名</th><th>部位</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><a href="/exercise/<%= number %>"><%= row.name %></a></td>
+      <td><%= row.part %></td></tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/exercise/create">種目を追加する</a>
+  <a href="/">トップに戻る</a>
+</body>
+</html>

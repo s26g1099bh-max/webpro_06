@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>種目の新規登録</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2>種目の新規登録</h2>
+  <form action="/exercise" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">種目名</label></td><td><input type="text" name="name" id="name" required></td></tr>
+      <tr><td><label for="part">部位</label></td><td><select name="part" id="part">
+        <option value="胸">胸</option>
+        <option value="背中">背中</option>
+        <option value="脚">脚</option>
+        <option value="肩">肩</option>
+        <option value="腕">腕</option>
+        <option value="腹">腹</option>
+      </select></td></tr>
+      <tr><td><label for="equipment">器具</label></td><td><select name="equipment" id="equipment">
+        <option value="バーベル">バーベル</option>
+        <option value="ダンベル">ダンベル</option>
+        <option value="マシン">マシン</option>
+        <option value="自重">自重</option>
+      </select></td></tr>
+      <tr><td><label for="level">難易度(1〜3)</label></td><td><select name="level" id="level">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select></td></tr>
+      <tr><td><label for="point">フォームのポイント</label></td><td><textarea name="point" id="point" rows="5" cols="40" required></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/exercise">一覧に戻る</a>
+</body>
+</html>

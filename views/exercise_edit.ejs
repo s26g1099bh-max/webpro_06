@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>種目の編集</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/exercise/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>種目名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>部位</td><td><select name="part">
+        <% for( let part of parts ) { %>
+          <option value="<%= part %>" <%= part === data.part ? "selected" : "" %>><%= part %></option>
+        <% } %>
+      </select></td></tr>
+      <tr><td>器具</td><td><select name="equipment">
+        <% for( let equipment of equipments ) { %>
+          <option value="<%= equipment %>" <%= equipment === data.equipment ? "selected" : "" %>><%= equipment %></option>
+        <% } %>
+      </select></td></tr>
+      <tr><td>難易度(1〜3)</td><td><select name="level">
+        <% for( let level of levels ) { %>
+          <option value="<%= level %>" <%= Number( level ) === data.level ? "selected" : "" %>><%= level %></option>
+        <% } %>
+      </select></td></tr>
+      <tr><td>フォームのポイント</td><td><textarea name="point" rows="5" cols="40" required><%= data.point %></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/exercise">一覧に戻る</a>
+</body>
+</html>
