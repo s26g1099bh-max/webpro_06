@@ -85,7 +85,6 @@ stateDiagram-v2
     state "更新処理<br>POST /xxx/update/:number" as update
     state "削除処理<br>GET /xxx/delete/:number" as del
 
-    direction LR
     [*] --> top
     top --> list: システム名のリンク
     list --> top: 「トップに戻る」リンク
