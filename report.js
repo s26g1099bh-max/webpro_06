@@ -19,7 +19,7 @@ let training = [
   { id:2, date:"2026-11-29", exercise:"スクワット", weight:70, reps:8, sets:3, memo:"" },
   { id:3, date:"2026-12-02", exercise:"デッドリフト", weight:80, reps:5, sets:3, memo:"腰を丸めないように注意" },
   { id:4, date:"2026-12-04", exercise:"懸垂", weight:0, reps:6, sets:3, memo:"自重" },
-  { id:5, date:"2026-12-07", exercise:"ベンチプレス", weight:53, reps:8, sets:3, memo:"前回より重量アップ" },
+  { id:5, date:"2026-12-07", exercise:"ベンチプレス", weight:55, reps:8, sets:3, memo:"前回より重量アップ" },
 ];
 
 // 最後に付けた id（削除しても同じ番号は使わない）
