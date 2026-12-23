@@ -223,4 +223,92 @@ app.get("/exercise/delete/:number", (req, res) => {
   res.redirect('/exercise');
 });
 
+// ---------- プロテイン比較システム ----------
+
+// 選択肢（新規登録フォーム public/protein_new.html と同じ内容にする）
+const types = ["ホエイ", "ソイ", "カゼイン"];
+
+// 商品名・メーカー名・数値はすべて架空のもの
+let protein = [
+  { id:1, name:"マッスルホエイ", maker:"サンプル製菓", type:"ホエイ", price:3980, weight:1000, protein:21, flavor:"ココア" },
+  { id:2, name:"ベーシックホエイ", maker:"架空フーズ", type:"ホエイ", price:2980, weight:700, protein:20.5, flavor:"バニラ" },
+  { id:3, name:"大豆のちから", maker:"みどり食品工房", type:"ソイ", price:2480, weight:800, protein:15, flavor:"抹茶" },
+  { id:4, name:"ナイトカゼイン", maker:"架空フーズ", type:"カゼイン", price:4500, weight:900, protein:23, flavor:"ヨーグルト" },
+  { id:5, name:"ソイプレーン", maker:"サンプル製菓", type:"ソイ", price:1980, weight:600, protein:16.5, flavor:"プレーン" },
+];
+
+// フォームの内容を調べ，正しければ data，正しくなければ error を返す
+function readProtein( body ) {
+  const name = toText( body.name );
+  const maker = toText( body.maker );
+  const type = toText( body.type );
+  const price = toText( body.price );
+  const weight = toText( body.weight );
+  const gram = toText( body.protein );
+  const flavor = toText( body.flavor );
+
+  if( !name ) return { error: "商品名を入力してください．" };
+  if( !maker ) return { error: "メーカー名を入力してください．" };
+  if( !types.includes( type ) ) return { error: "種類を選択してください．" };
+  if( !isInteger( price, 0 ) ) return { error: "価格は 0 以上の整数で入力してください．" };
+  if( !isNumber( weight, 1 ) ) return { error: "内容量は 1 以上の数値で入力してください．" };
+  if( !isNumber( gram, 0 ) ) return { error: "たんぱく質量は 0 以上の数値で入力してください．" };
+  if( !flavor ) return { error: "味を入力してください．" };
+
+  return { data: { name: name, maker: maker, type: type, price: Number( price ), weight: Number( weight ), protein: Number( gram ), flavor: flavor } };
+}
+
+app.get("/protein", (req, res) => {
+  res.render('protein', { data: protein });
+});
+
+// Create
+app.get("/protein/create", (req, res) => {
+  res.redirect('/public/protein_new.html');
+});
+
+// Read
+app.get("/protein/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( protein, number ) ) return notFound( res, "/protein" );
+  res.render('protein_detail', { id: number, data: protein[number] });
+});
+
+// Create
+app.post("/protein", (req, res) => {
+  const result = readProtein( req.body );
+  if( result.error ) return badRequest( res, result.error, "/protein/create" );
+  const newdata = result.data;
+  newdata.id = nextId( protein );
+  protein.push( newdata );
+  res.redirect('/protein');
+});
+
+// Edit
+app.get("/protein/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( protein, number ) ) return notFound( res, "/protein" );
+  res.render('protein_edit', { id: number, data: protein[number], types: types });
+});
+
+// Update
+app.post("/protein/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( protein, number ) ) return notFound( res, "/protein" );
+  const result = readProtein( req.body );
+  if( result.error ) return badRequest( res, result.error, "/protein/edit/" + number );
+  const newdata = result.data;
+  newdata.id = protein[number].id;
+  protein[number] = newdata;
+  res.redirect('/protein');
+});
+
+// Delete
+app.get("/protein/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( !exists( protein, number ) ) return notFound( res, "/protein" );
+  protein.splice( number, 1 );
+  res.redirect('/protein');
+});
+
 app.listen(8080, () => console.log("Report app listening on port 8080!"));

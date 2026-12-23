@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>プロテインの詳細</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>商品名</td><td><%= data.name %></td></tr>
+    <tr><td>メーカー</td><td><%= data.maker %></td></tr>
+    <tr><td>種類</td><td><%= data.type %></td></tr>
+    <tr><td>価格(円)</td><td><%= data.price %></td></tr>
+    <tr><td>内容量(g)</td><td><%= data.weight %></td></tr>
+    <tr><td>たんぱく質(g/食)</td><td><%= data.protein %></td></tr>
+    <tr><td>味</td><td><%= data.flavor %></td></tr>
+  </table>
+  <a href="/protein/edit/<%= id %>">編集</a>
+  <a href="/protein/delete/<%= id %>">削除</a>
+  <a href="/protein">一覧に戻る</a>
+</body>
+</html>

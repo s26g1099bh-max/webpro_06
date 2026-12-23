@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>プロテイン比較</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2>プロテインの一覧</h2>
+  <table>
+    <tr><th>商品名</th><th>価格(円)</th><th>たんぱく質(g/食)</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><a href="/protein/<%= number %>"><%= row.name %></a></td>
+      <td><%= row.price %></td>
+      <td><%= row.protein %></td></tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/protein/create">商品を追加する</a>
+  <a href="/">トップに戻る</a>
+</body>
+</html>

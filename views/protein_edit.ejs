@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>プロテインの編集</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/protein/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>商品名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>メーカー</td><td><input type="text" name="maker" value="<%= data.maker %>" required></td></tr>
+      <tr><td>種類</td><td><select name="type">
+        <% for( let type of types ) { %>
+          <option value="<%= type %>" <%= type === data.type ? "selected" : "" %>><%= type %></option>
+        <% } %>
+      </select></td></tr>
+      <tr><td>価格(円)</td><td><input type="number" name="price" value="<%= data.price %>" min="0" required></td></tr>
+      <tr><td>内容量(g)</td><td><input type="number" name="weight" value="<%= data.weight %>" min="1" step="any" required></td></tr>
+      <tr><td>たんぱく質(g/食)</td><td><input type="number" name="protein" value="<%= data.protein %>" min="0" step="any" required></td></tr>
+      <tr><td>味</td><td><input type="text" name="flavor" value="<%= data.flavor %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/protein">一覧に戻る</a>
+</body>
+</html>
