@@ -39,15 +39,18 @@ let music = [
   { id:4, title:"粉雪", artist:"レミオロメン", year:2005 },
 ];
 
+// 最後に付けた id（追加のたびに1増やす）
+let musicId = 4;
+
 app.get("/music", (req, res) => {
   res.render('music', { data: music });
 });
 
 app.get("/music_add", (req, res) => {
-  // id は入力させず，既存の最大値+1 を自動採番する（重複入力を防ぐため）
-  const id = music.reduce( (max, m) => Math.max( max, m.id ), 0 ) + 1;
+  // id は入力させず，自動で付ける（重複入力を防ぐため）
+  musicId += 1;
   const newdata = {
-    id: id,
+    id: musicId,
     title: req.query.title,
     artist: req.query.artist,
     year: Number( req.query.year )
@@ -67,6 +70,9 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+// 最後に付けた id（削除しても同じ番号は使わない）
+let station2Id = 7;
+
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
@@ -80,26 +86,28 @@ app.get("/keiyo2/create", (req, res) => {
 // Read
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
+  const number = Number( req.params.number );
   const detail = station2[ number ];
-  // 範囲外や数字以外だと detail が undefined になり，テンプレートで例外(500)になるため先に弾く
-  if( detail === undefined ) {
-    return res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  // 範囲外や数字以外だとデータがなく，テンプレートがエラー(500)になるため先に調べる
+  if( detail ) {
+    res.render('keiyo2_detail', {id: number, data: detail} );
   }
-  res.render('keiyo2_detail', {id: number, data: detail} );
+  else {
+    res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  }
 });
 
 // Create
 app.post("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  // スライドは length+1 だが，削除後に id が重複するので 9-3 と同じく最大値+1 にした
-  const id = station2.reduce( (max, s) => Math.max( max, s.id ), 0 ) + 1;
+  // スライドは length+1 だが，削除後に id が重複するので，最後に付けた番号+1 にした
+  station2Id += 1;
   const code = req.body.code;
   const name = req.body.name;
-  const change = req.body.change || "";
+  const change = req.body.change;
   const passengers = Number( req.body.passengers );
   const distance = Number( req.body.distance );
-  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  station2.push( { id: station2Id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
   console.log( station2 );
   res.render('keiyo2', {data: station2} );
 });
@@ -107,53 +115,61 @@ app.post("/keiyo2", (req, res) => {
 // Edit
 app.get("/keiyo2/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
+  const number = Number( req.params.number );
   const detail = station2[ number ];
-  if( detail === undefined ) {
-    return res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  if( detail ) {
+    res.render('keiyo2_edit', {id: number, data: detail} );
   }
-  res.render('keiyo2_edit', {id: number, data: detail} );
+  else {
+    res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  }
 });
 
 // Update
 app.post("/keiyo2/update/:number", (req, res) => {
   // 本来は各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  if( station2[number] === undefined ) {
-    return res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  const number = Number( req.params.number );
+  const detail = station2[ number ];
+  if( detail ) {
+    station2[number].code = req.body.code;
+    station2[number].name = req.body.name;
+    station2[number].change = req.body.change;
+    station2[number].passengers = Number( req.body.passengers );
+    station2[number].distance = Number( req.body.distance );
+    console.log( station2 );
+    res.redirect('/keiyo2' );
   }
-  station2[number].code = req.body.code;
-  station2[number].name = req.body.name;
-  station2[number].change = req.body.change;
-  station2[number].passengers = Number( req.body.passengers );
-  station2[number].distance = Number( req.body.distance );
-  console.log( station2 );
-  res.redirect('/keiyo2' );
+  else {
+    res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  }
 });
 
 // Delete
 app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  // 数字以外だと splice が 0 番目を消してしまうので，存在しない番号は弾く
-  if( station2[number] === undefined ) {
-    return res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  const number = Number( req.params.number );
+  // 数字以外だと splice が 0 番目を消してしまうので，データがあるときだけ消す
+  const detail = station2[ number ];
+  if( detail ) {
+    station2.splice( number, 1 );
+    res.redirect('/keiyo2' );
   }
-  station2.splice( number, 1 );
-  res.redirect('/keiyo2' );
+  else {
+    res.status(404).send( '該当する駅がありません．<a href="/keiyo2">駅一覧に戻る</a>' );
+  }
 });
 
 app.get("/keiyo2_add", (req, res) => {
   // 数値項目は query では文字列で届くので Number に変換して保存する
-  // id は一覧の並び（URLの番号は配列の添字）と無関係に，最大値+1 を自動採番する
-  const id = station2.reduce( (max, s) => Math.max( max, s.id ), 0 ) + 1;
+  // id は一覧の並び（URLの番号は配列の添字）と無関係に，自動で付ける
+  station2Id += 1;
   const newdata = {
-    id: id,
+    id: station2Id,
     code: req.query.code,
     name: req.query.name,
-    change: req.query.change || "",
+    change: req.query.change,
     passengers: Number( req.query.passengers ),
     distance: Number( req.query.distance )
   };
@@ -223,25 +239,30 @@ app.get("/janken", (req, res) => {
 
 // ラジオボタン版のじゃんけん（/janken は課題条件により変更しない）
 app.get("/janken2", (req, res) => {
-  const hands = ['グー', 'チョキ', 'パー'];
   const hand = req.query.hand;
-  const yourIndex = hands.indexOf( hand );
-  if( yourIndex < 0 ) {
-    // ラジオボタン未選択や手動入力の不正値
-    return res.status(400).send( '手を選んでください．<a href="/public/janken2.html">戻る</a>' );
+  let win = Number( req.query.win );
+  let total = Number( req.query.total );
+  const num = Math.floor( Math.random() * 3 + 1 );
+  let cpu = '';
+  if( num==1 ) cpu = 'グー';
+  else if( num==2 ) cpu = 'チョキ';
+  else cpu = 'パー';
+
+  // あいこと勝ちの場合だけ書き換える
+  let judgement = '負け';
+  if( hand==cpu ) judgement = 'あいこ';
+  else if( hand=='グー' ) {
+    if( cpu=='チョキ' ) judgement = '勝ち';
   }
-  // 直接URLを叩かれて win / total が無い場合は NaN になるので 0 とみなす
-  let win = Number( req.query.win ) || 0;
-  let total = Number( req.query.total ) || 0;
-  const cpuIndex = Math.floor( Math.random() * 3 );
-  // グー(0)<チョキ(1)<パー(2)<グー の循環なので，差を3で割った余りで判定できる
-  const diff = ( yourIndex - cpuIndex + 3 ) % 3;
-  let judgement = '';
-  if( diff === 0 ) judgement = 'あいこ';
-  else if( diff === 2 ) { judgement = '勝ち'; win += 1; }  // グーに対してチョキ: 0-1+3=2
-  else judgement = '負け';
+  else if( hand=='チョキ' ) {
+    if( cpu=='パー' ) judgement = '勝ち';
+  }
+  else if( hand=='パー' ) {
+    if( cpu=='グー' ) judgement = '勝ち';
+  }
+  if( judgement=='勝ち' ) win += 1;
   total += 1;
-  res.render( 'janken2', { your: hand, cpu: hands[cpuIndex], judgement, win, total } );
+  res.render( 'janken2', { your: hand, cpu: cpu, judgement: judgement, win: win, total: total } );
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
