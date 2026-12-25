@@ -4,7 +4,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
-// false にすると，a[b]=1 のような形で送られてもオブジェクトに変換しない
+// true だと変な形の値が送られたときに一覧がエラーになるので false にした
 app.use(express.urlencoded({ extended: false }));
 
 // ---------- トップページ ----------
