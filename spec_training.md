@@ -19,14 +19,14 @@
 [views/training_detail.ejs](views/training_detail.ejs) | 詳細画面
 [views/training_edit.ejs](views/training_edit.ejs) | 編集画面
 [public/training_new.html](public/training_new.html) | 新規登録画面
-[views/report_top.ejs](views/report_top.ejs) | トップ画面（3システム共通）
+[public/report_top.html](public/report_top.html) | トップ画面（3システム共通）
 [public/report.css](public/report.css) | 画面の見た目（3システム共通）
 
 ## 2. HTTP メソッドとリソース名一覧
 
 機能 | メソッド | リソース名 | 正常時の応答
 -|-|-|-
-トップ | GET | `/` | トップ画面
+トップ | GET | `/` | `/public/report_top.html` へリダイレクト
 一覧 | GET | `/training` | 一覧画面
 詳細表示 | GET | `/training/:number` | 詳細画面
 新規登録（フォーム） | GET | `/training/create` | `/public/training_new.html` へリダイレクト
@@ -53,7 +53,7 @@
 
 - `id` は，追加のたびに変数 `trainingId`（最後に付けた番号．初期値は 5）を1増やして付ける．削除しても，同じ番号がもう一度使われることはない．
 - フォームから届く値は文字列なので，数値の項目は `Number()` で数値に変換して保存する．
-- 入力条件はブラウザ側（HTML の `required` と `type`）で調べる．サーバ側では調べない．数値入力は `step` を指定していないので，整数だけを入力できる．値の範囲や文字数の上限は決めていない．
+- 入力条件はブラウザ側（HTML の `required` と `type`）で調べる．サーバ側では調べない．数値の入力欄（`type="number"`）には整数だけを入力できる．値の範囲や文字数の上限は決めていない．
 
 ## 4. ページ遷移
 
@@ -72,20 +72,18 @@ stateDiagram-v2
 
     [*] --> top
     top --> list: 「筋トレ記録」のリンク
-    list --> top: 「トップに戻る」リンク
     list --> detail: 種目名のリンク
-    detail --> list: 「一覧に戻る」リンク
     list --> create: 「記録を追加する」リンク
-    create --> list: 「一覧に戻る」リンク
     create --> add: 「登録」ボタン
     add --> list: リダイレクト
     detail --> edit: 「編集」リンク
-    edit --> list: 「一覧に戻る」リンク
     edit --> update: 「登録」ボタン
     update --> list: リダイレクト
     detail --> del: 「削除」リンク
     del --> list: リダイレクト
 ```
+
+「トップに戻る」「一覧に戻る」のリンクは，図が見づらくなるので描いていない．これらも含めたリンクは，次の表にまとめた．
 
 ### 遷移の方法
 
@@ -133,8 +131,8 @@ stateDiagram-v2
 ### GET /
 
 - 受け取るもの: なし
-- 処理: `views/report_top.ejs` を表示する．
-- 正常時: 3システムの一覧へのリンクを表示する（200）．
+- 処理: `/public/report_top.html` へリダイレクトする．
+- 正常時: 302 の後，3システムの一覧へのリンクがあるトップ画面を表示する．
 
 ### GET /training
 

@@ -53,10 +53,10 @@ Report app listening on port 8080!
 
 ブラウザで http://localhost:8080/ を開き，「レポート用システム」という見出しと3つのリンクが表示されることを確認する．
 
-ターミナルで確認する場合は，起動したままにして別のターミナルで次を実行する．`200` と表示されればよい．
+ターミナルで確認する場合は，起動したままにして別のターミナルで次を実行する．トップ画面の HTML が表示されればよい．
 
 ```sh
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/
+curl http://localhost:8080/public/report_top.html
 ```
 
 ## 5. 起動できない場合
@@ -72,8 +72,10 @@ Error: listen EADDRINUSE: address already in use :::8080
 このシステムをもう起動しているか，別のプログラムが 8080 番を使っている．先に起動したターミナルがあれば，そこで Ctrl+C を押して終了する．どのプログラムが使っているかは，macOS では次で調べられる．
 
 ```sh
-lsof -nP -iTCP:8080 -sTCP:LISTEN
+lsof -i :8080
 ```
+
+止めてよいプログラムなら，表示された PID の番号を使って `kill 番号` で終了できる．
 
 別のプログラムが必要なもので止められない場合は，`report.js` の最後の行の `8080`（2か所）を別の番号に変え，URL の番号も合わせる．
 

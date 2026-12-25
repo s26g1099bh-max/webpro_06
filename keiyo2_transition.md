@@ -14,14 +14,11 @@ flowchart LR
   del["削除処理<br>GET /keiyo2/delete/:number"]
 
   list --> detail
-  detail --> list
   detail --> edit
   edit --> update
-  edit --> list
   update -- redirect --> list
   list --> create
   create --> add
-  create --> list
   add -- 一覧を表示 --> list
   detail --> del
   del -- redirect --> list

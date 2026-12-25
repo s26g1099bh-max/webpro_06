@@ -34,14 +34,11 @@ flowchart LR
   del["削除処理<br>GET /xxx/delete/:number"]
 
   list --> detail
-  detail --> list
   detail --> edit
   edit --> update
-  edit --> list
   update -- redirect --> list
   list --> create
   create --> add
-  create --> list
   add -- redirect --> list
   detail --> del
   del -- redirect --> list

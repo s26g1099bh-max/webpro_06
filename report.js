@@ -10,7 +10,7 @@ app.use(express.urlencoded({ extended: false }));
 // ---------- トップページ ----------
 
 app.get("/", (req, res) => {
-  res.render('report_top');
+  res.redirect('/public/report_top.html');
 });
 
 // ---------- 筋トレ記録システム ----------

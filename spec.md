@@ -45,11 +45,11 @@
 report.js                  サーバ本体（3システム分）
 package.json               使用するパッケージ（express, ejs）
 views/
-  report_top.ejs           トップ画面（共通）
   xxx.ejs                  一覧画面
   xxx_detail.ejs           詳細画面
   xxx_edit.ejs             編集画面
 public/
+  report_top.html          トップ画面（共通）
   xxx_new.html             新規登録画面
   report.css               画面の見た目（共通）
 ```
@@ -71,6 +71,7 @@ public/
 削除（処理） | GET | `/xxx/delete/:number`
 
 これに加えて，`GET /` で3システムを選ぶトップ画面を表示する．
+トップ画面と新規登録画面は内容が変わらないので，静的な HTML ファイルにして `public` に置いた．
 
 ### 共通のページ遷移図
 
@@ -87,20 +88,18 @@ stateDiagram-v2
 
     [*] --> top
     top --> list: システム名のリンク
-    list --> top: 「トップに戻る」リンク
     list --> detail: 名前のリンク
-    detail --> list: 「一覧に戻る」リンク
     list --> create: 追加のリンク
-    create --> list: 「一覧に戻る」リンク
     create --> add: 「登録」ボタン
     add --> list: リダイレクト
     detail --> edit: 「編集」リンク
-    edit --> list: 「一覧に戻る」リンク
     edit --> update: 「登録」ボタン
     update --> list: リダイレクト
     detail --> del: 「削除」リンク
     del --> list: リダイレクト
 ```
+
+「トップに戻る」「一覧に戻る」のリンクは，図が見づらくなるので描いていない．
 
 追加・更新・削除の後は，どれも一覧へリダイレクトする．削除は，中身を見てから消せるように詳細画面から行う．
 
